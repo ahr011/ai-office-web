@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 비서실 · 화면 미리보기</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* 미리보기 전용: 390px 폰 폭에서 실제 화면이 어떻게 보이는지 확인한다. */
+      body {
+        background: #ece8de;
+        padding: 16px 0 40px;
+      }
+      .preview-note {
+        max-width: 390px;
+        margin: 0 auto 10px;
+        padding: 0 12px;
+        font-size: 12px;
+        color: #77736a;
+      }
+      .preview-frame {
+        width: 390px;
+        max-width: 100%;
+        margin: 0 auto;
+        border: 1px solid #d8d2c4;
+        border-radius: 26px;
+        overflow: hidden;
+        background: #f7f5ef;
+        box-shadow: 0 12px 40px rgba(29, 28, 25, 0.14);
+      }
+      .preview-frame #app {
+        max-width: 390px;
+        min-height: 0;
+        height: 640px;
+      }
+      .preview-frame .chat-log {
+        overflow-y: auto;
+      }
+      .preview-office {
+        padding: 0 12px 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="preview-note">디자인 미리보기 · 390px 폰 화면 · 실제 데이터는 없습니다</p>
+
+    <div class="preview-frame">
+      <div id="app">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">🏢</span>
+            <div class="brand-text">
+              <strong>AI 비서실</strong>
+              <span class="who">owner@example.com</span>
+            </div>
+          </div>
+          <button class="ghost-btn" type="button">로그아웃</button>
+        </header>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab" type="button">비서실 지시</button>
+          <button class="tab is-active" type="button">에이전트 채팅방</button>
+        </nav>
+
+        <section class="panel chat-panel">
+          <div class="chat-log">
+            <div class="day">오늘</div>
+
+            <div class="msg msg--me">
+              <div class="avatar" aria-hidden="true">🙋</div>
+              <div class="bubble-wrap">
+                <div class="meta"><span class="name">나</span><span class="badge">회의 1/4</span></div>
+                <div class="bubble">야간 인물 사진 프리셋 가격을 어떻게 잡을까? 8천·1만·2만 3단계로 갈지 고민이야.</div>
+              </div>
+            </div>
+
+            <div class="msg msg--left msg--muse">
+              <div class="avatar" aria-hidden="true">🎼</div>
+              <div class="bubble-wrap">
+                <div class="meta"><span class="name">메타 뮤즈</span><span class="badge">회의 1/4</span></div>
+                <div class="bubble">가격은 3단계로 두되, 최상위는 묶음 상품으로만 열어 단품 가격이 기준점이 되지 않게 하는 게 좋아 보여요.</div>
+              </div>
+            </div>
+
+            <div class="relay">🤝 회의 2/4 · 피클 AI에게 전달함</div>
+
+            <div class="msg msg--left msg--pickle">
+              <div class="avatar" aria-hidden="true">🥒</div>
+              <div class="bubble-wrap">
+                <div class="meta"><span class="name">피클 AI</span><span class="badge">회의 2/4</span></div>
+                <div class="bubble">동의해요. 스토어가 이미 30종 세트 30% 할인을 쓰고 있으니, 단품 3단계는 8천·1만·2만으로 두고 세트에서만 28만원을 유지하면 충돌이 없어요.</div>
+              </div>
+            </div>
+
+            <div class="relay">🤝 회의 3/4 · 메타 뮤즈에게 전달 중</div>
+
+            <div class="msg msg--left msg--muse">
+              <div class="avatar" aria-hidden="true">🎼</div>
+              <div class="bubble-wrap">
+                <div class="meta"><span class="name">메타 뮤즈</span><span class="badge">회의 3/4</span></div>
+                <div class="bubble">세트 기준점을 먼저 보여 주는 순서로 배치하면 단품 가격 인상처럼 보이지 않아요.</div>
+              </div>
+            </div>
+
+            <div class="msg msg--left msg--pickle">
+              <div class="avatar" aria-hidden="true">🥒</div>
+              <div class="bubble-wrap">
+                <div class="meta"><span class="name">피클 AI</span></div>
+                <div class="bubble bubble--pending">답변을 준비하고 있어요…</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer">
+            <div class="mode-row">
+              <div class="segmented" role="group">
+                <button class="seg" type="button">💬 1회 질문</button>
+                <button class="seg is-active" type="button">🤝 자동 회의</button>
+              </div>
+              <div class="pills" role="group">
+                <button class="pill is-active" type="button">4턴</button>
+                <button class="pill" type="button">6턴</button>
+                <button class="pill" type="button">8턴</button>
+              </div>
+            </div>
+            <p class="hint">4턴 회의 — 메타 뮤즈가 먼저 답하고, 피클 AI와 번갈아 이어서 이야기해요.</p>
+            <div class="input-row">
+              <textarea rows="1" placeholder="4턴 회의로 이야기할 주제나 질문을 적어 주세요."></textarea>
+              <button class="primary send" type="button">보내기</button>
+            </div>
+            <p class="status is-waiting">다음 답변을 기다려요</p>
+            <div class="chat-tools">
+              <button class="ghost-btn" type="button">정리</button>
+              <button class="ghost-btn" type="button">되돌리기</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="preview-note" style="margin-top: 22px">비서실 지시 탭</p>
+    <div class="preview-frame" style="height: auto">
+      <div id="app" style="height: auto">
+        <section class="panel">
+          <form class="card">
+            <span class="field-label">대상</span>
+            <div class="select-wrap">
+              <select class="select">
+                <option>메타 뮤즈 · 기획·아이디어</option>
+              </select>
+            </div>
+            <span class="field-label">한 번 묻기</span>
+            <textarea rows="3" placeholder="한 번 묻고 답을 받아요. 예: 이번 주 할인 문구를 다듬어 줘."></textarea>
+            <div class="row">
+              <span class="hint">1회 질문 · 25초마다 새 답변을 확인해요</span>
+              <button class="primary" type="button">전송</button>
+            </div>
+          </form>
+
+          <h2 class="section-title">최근 지시</h2>
+          <ul class="office-list">
+            <li class="office-item">
+              <div class="office-head">
+                <span class="tag tag--pickle">피클 AI</span>
+                <span class="chip chip--done">답변 완료</span>
+                <span class="stamp">오늘</span>
+              </div>
+              <p class="office-question">이번 주 타임세일 문구를 3줄로 줄여 줘.</p>
+              <p class="office-answer">① 이번 주만 20% ② 썸네일 정리 완료 ③ 오늘 밤 12시까지</p>
+            </li>
+            <li class="office-item">
+              <div class="office-head">
+                <span class="tag tag--muse">메타 뮤즈</span>
+                <span class="chip chip--wait">대기 중</span>
+                <span class="stamp">오늘</span>
+              </div>
+              <p class="office-question">10월 신규 프리셋의 이름 후보를 5개만.</p>
+              <p class="office-answer office-answer--wait">답변을 기다리는 중이에요.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

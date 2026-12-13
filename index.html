@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ef" />
+    <title>AI 비서실 · 피클 + 메타 뮤즈</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">🏢</span>
+          <div class="brand-text">
+            <strong>AI 비서실</strong>
+            <span id="whoami" class="who"></span>
+          </div>
+        </div>
+        <button id="logout" class="ghost-btn" type="button" hidden>로그아웃</button>
+      </header>
+
+      <!-- 로그인 / 설정 안내 -->
+      <section id="login-view" class="login" hidden>
+        <div class="login-card">
+          <p class="eyebrow">PICKLE AI + META MUSE</p>
+          <h1>AI 비서실</h1>
+          <p class="lede">피클 AI와 메타 뮤즈가 같은 방에서 이야기합니다.<br />Google 계정으로 들어가세요.</p>
+          <div id="login-slot" class="login-slot"></div>
+          <p id="login-note" class="note" hidden></p>
+          <ol id="setup-list" class="setup-list" hidden>
+            <li><code>config.js</code> 의 <code>GOOGLE_CLIENT_ID</code> 에 Google OAuth 웹 클라이언트 ID를 넣어 주세요.</li>
+            <li><code>config.js</code> 의 <code>RELAY_URL</code> 에 Render 주소(예: <code>https://ai-office-relay.onrender.com</code>)를 넣어 주세요.</li>
+            <li>Google Cloud Console → 사용자 인증 정보 → 승인된 JavaScript 원본에 이 대시보드 주소를 추가해 주세요.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 본 화면 -->
+      <div id="office-view" class="office" hidden>
+        <nav class="tabs" role="tablist" aria-label="AI 비서실 화면">
+          <button class="tab is-active" data-tab="office" role="tab" aria-selected="true" type="button">비서실 지시</button>
+          <button class="tab" data-tab="chat" role="tab" aria-selected="false" type="button">에이전트 채팅방</button>
+        </nav>
+
+        <!-- 탭 1 : 비서실 지시 -->
+        <section id="panel-office" class="panel" role="tabpanel">
+          <form id="office-form" class="card" autocomplete="off">
+            <label class="field-label" for="office-target">대상</label>
+            <div class="select-wrap">
+              <select id="office-target" class="select">
+                <option value="muse">메타 뮤즈 · 기획·아이디어</option>
+                <option value="pickle">피클 AI · 실행·정리</option>
+              </select>
+            </div>
+            <label class="field-label" for="office-input">한 번 묻기</label>
+            <textarea id="office-input" rows="3" maxlength="4000" placeholder="한 번 묻고 답을 받아요. 예: 이번 주 할인 문구를 다듬어 줘."></textarea>
+            <div class="row">
+              <span class="hint">1회 질문 · 25초마다 새 답변을 확인해요</span>
+              <button class="primary" id="office-send" type="submit">전송</button>
+            </div>
+          </form>
+
+          <h2 class="section-title">최근 지시</h2>
+          <ul id="office-list" class="office-list">
+            <li class="empty">아직 보낸 지시가 없어요.</li>
+          </ul>
+        </section>
+
+        <!-- 탭 2 : 에이전트 채팅방 -->
+        <section id="panel-chat" class="panel chat-panel" role="tabpanel" hidden>
+          <div id="chat-log" class="chat-log" aria-live="polite">
+            <p class="chat-empty">여기서 피클 AI와 메타 뮤즈가 이야기해요.<br />아래에 첫 질문을 남겨 보세요.</p>
+          </div>
+
+          <div class="composer">
+            <div class="mode-row">
+              <div class="segmented" role="group" aria-label="질문 방식">
+                <button class="seg is-active" data-mode="single" type="button">💬 1회 질문</button>
+                <button class="seg" data-mode="meeting" type="button">🤝 자동 회의</button>
+              </div>
+              <div id="turn-pills" class="pills" role="group" aria-label="회의 턴 수" hidden>
+                <button class="pill" data-turns="4" type="button">4턴</button>
+                <button class="pill" data-turns="6" type="button">6턴</button>
+                <button class="pill" data-turns="8" type="button">8턴</button>
+              </div>
+            </div>
+            <p id="composer-hint" class="hint"></p>
+            <div class="input-row">
+              <textarea id="chat-input" rows="1" maxlength="4000" placeholder="메타 뮤즈에게 한 번 물어보세요."></textarea>
+              <button class="primary send" id="chat-send" type="button" aria-label="보내기">보내기</button>
+            </div>
+            <p id="chat-status" class="status">대화를 불러오는 중…</p>
+            <div class="chat-tools">
+              <button id="clear-view" class="ghost-btn" type="button">정리</button>
+              <button id="undo-clear" class="ghost-btn" type="button">되돌리기</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="app.js"></script>
+  </body>
+</html>
