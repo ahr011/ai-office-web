@@ -27,7 +27,7 @@
 
   const POLL_OFFICE_MS = 25000;
   const POLL_CHAT_MS = 28000;
-  const TURN_CHOICES = [4, 6, 8];
+  const TURN_CHOICES = [3, 6, 9];
   const HEADER_RE = /^\[자동 회의\s+\d+\s*\/\s*\d+\]\s*/;
   const SOURCES = ['web', 'agent-room', 'pickle', 'gemini'];
 
@@ -1327,7 +1327,7 @@
     state.hidden = readHidden();
     state.mode = sessionStorage.getItem(MODE_KEY) === 'meeting' ? 'meeting' : 'single';
     const savedTurns = Number(sessionStorage.getItem(TURNS_KEY));
-    state.turns = TURN_CHOICES.includes(savedTurns) ? savedTurns : 4;
+    state.turns = TURN_CHOICES.includes(savedTurns) ? savedTurns : 3;
 
     const saved = readHistoryStore();
     state.archive = saved.items;
