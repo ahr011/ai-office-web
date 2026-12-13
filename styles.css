@@ -16,6 +16,9 @@
   --lilac: #efe8ff;
   --lilac-ink: #5b3fb5;
   --lilac-line: #ddd0fb;
+  --sky: #e0f2fe;
+  --sky-ink: #0c4a6e;
+  --sky-line: #bae6fd;
   --radius: 16px;
   --shadow: 0 1px 2px rgba(29, 28, 25, 0.04), 0 6px 18px rgba(29, 28, 25, 0.05);
 }
@@ -394,6 +397,11 @@ textarea:focus,
   color: var(--lilac-ink);
 }
 
+.tag--gemini {
+  background: var(--sky);
+  color: var(--sky-ink);
+}
+
 .chip {
   font-size: 11px;
   border-radius: 999px;
@@ -574,6 +582,15 @@ textarea:focus,
   border-bottom-left-radius: 5px;
 }
 
+/* 제미나이: 왼쪽 하늘색 말풍선. 글자색을 항상 직접 지정해 두어 주변 배경이
+   바뀌어도(다크 모드·강제 반전) 대비가 무너지지 않습니다. */
+.msg--gemini .bubble {
+  background: var(--sky);
+  border-color: var(--sky-line);
+  color: var(--sky-ink);
+  border-bottom-left-radius: 5px;
+}
+
 .msg--pickle .avatar {
   background: var(--mint);
   border-color: var(--mint-line);
@@ -582,6 +599,11 @@ textarea:focus,
 .msg--muse .avatar {
   background: var(--lilac);
   border-color: var(--lilac-line);
+}
+
+.msg--gemini .avatar {
+  background: var(--sky);
+  border-color: var(--sky-line);
 }
 
 .bubble--pending {

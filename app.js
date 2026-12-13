@@ -268,6 +268,7 @@
   // ------------------------------------------------------------------
   function speakerOf(source) {
     if (source === 'pickle') return { name: '피클 AI', tone: 'pickle', avatar: '🥒' };
+    if (source === 'gemini') return { name: '제미나이', tone: 'gemini', avatar: '✨' };
     return { name: '메타 뮤즈', tone: 'muse', avatar: '🎼' };
   }
 
@@ -344,7 +345,7 @@
     if (!visible.length) {
       const empty = document.createElement('p');
       empty.className = 'chat-empty';
-      empty.textContent = '여기서 피클 AI와 메타 뮤즈가 이야기해요. 아래에 첫 질문을 남겨 보세요.';
+      empty.textContent = '여기서 피클 AI, 메타 뮤즈, 제미나이가 이야기해요. 아래에 첫 질문을 남겨 보세요.';
       log.appendChild(empty);
       setStatus('새 소식이 없어요 · 28초마다 확인해요');
       return;
@@ -506,10 +507,10 @@
     const hint = $('composer-hint');
     const input = $('chat-input');
     if (state.mode === 'meeting') {
-      hint.textContent = `${state.turns}턴 회의 — 메타 뮤즈가 먼저 답하고, 피클 AI와 번갈아 이어서 이야기해요.`;
+      hint.textContent = `${state.turns}턴 회의 — 메타 뮤즈 → 피클 AI → 제미나이 순으로 돌아가며 이야기해요.`;
       input.placeholder = `${state.turns}턴 회의로 이야기할 주제나 질문을 적어 주세요.`;
     } else {
-      hint.textContent = '한 번 묻고 답을 받아요. 두 AI와 번갈아 이야기하려면 자동 회의를 켜세요.';
+      hint.textContent = '한 번 묻고 답을 받아요. 세 AI와 돌아가며 이야기하려면 자동 회의를 켜세요.';
       input.placeholder = '메타 뮤즈에게 한 번 물어보세요.';
     }
   }
@@ -552,7 +553,8 @@
     const text = input.value.trim();
     if (!text || !state.session) return;
 
-    const target = $('office-target').value === 'pickle' ? 'pickle' : 'web';
+    const selected = $('office-target').value;
+    const target = ['pickle', 'gemini'].includes(selected) ? selected : 'web';
     button.disabled = true;
     try {
       await api('/api/muse-chat/pending', { method: 'POST', body: { message: text, source: target, meeting_turns: 1 } });
