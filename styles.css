@@ -533,6 +533,13 @@ textarea:focus,
   scroll-behavior: smooth;
 }
 
+/* 스크롤 영역 안의 flex 자식은 기본값(shrink:1)으로 눌려서
+   말풍선·펼친 대화가 잘리므로 자연 높이를 지킨다. */
+.chat-log > *,
+.history-list > * {
+  flex: 0 0 auto;
+}
+
 .chat-empty {
   margin: auto;
   text-align: center;
