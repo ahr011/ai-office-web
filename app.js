@@ -20,8 +20,8 @@
   const MODE_KEY = 'ai_office_mode';
   const HIDDEN_KEY = 'ai_office_hidden_ids';
 
-  const POLL_OFFICE_MS = 25_000;
-  const POLL_CHAT_MS = 28_000;
+  const POLL_OFFICE_MS = 25000;
+  const POLL_CHAT_MS = 28000;
   const TURN_CHOICES = [4, 6, 8];
   const HEADER_RE = /^\[자동 회의\s+\d+\s*\/\s*\d+\]\s*/;
 
@@ -37,7 +37,6 @@
     timer: null,
     busy: false,
     acking: new Set(),
-    lastStatus: '',
   };
 
   class AuthError extends Error {}
@@ -81,7 +80,7 @@
   // API
   // ------------------------------------------------------------------
   async function api(path, options = {}) {
-    const { method = 'GET', body = null, auth = true, timeoutMs = 45_000 } = options;
+    const { method = 'GET', body = null, auth = true, timeoutMs = 45000 } = options;
     if (!RELAY) throw new Error('RELAY_URL 이 설정되지 않았습니다.');
 
     const headers = { Accept: 'application/json' };
@@ -153,7 +152,7 @@
     $('office-view').hidden = false;
     $('logout').hidden = false;
     $('whoami').textContent = (state.session && state.session.email) || '';
-    applyTab(state.activeTab);
+    applyTab(state.activeTab, { refreshNow: false });
     refresh({ first: true });
     startPolling();
   }
@@ -239,7 +238,7 @@
     if (!state.session || state.busy) return;
     state.busy = true;
     try {
-      const data = await api('/api/agent-chat/feed?limit=200', { timeoutMs: first ? 60_000 : 45_000 });
+      const data = await api('/api/agent-chat/feed?limit=200', { timeoutMs: first ? 60000 : 45000 });
       state.items = Array.isArray(data.items) ? data.items : [];
       renderAll();
       ackRendered();
@@ -347,7 +346,7 @@
       empty.className = 'chat-empty';
       empty.textContent = '여기서 피클 AI와 메타 뮤즈가 이야기해요. 아래에 첫 질문을 남겨 보세요.';
       log.appendChild(empty);
-      setStatus(state.lastStatus || '');
+      setStatus('새 소식이 없어요 · 28초마다 확인해요');
       return;
     }
 
@@ -404,7 +403,7 @@
       );
       setStatus('다음 답변을 기다려요');
     } else {
-      setStatus(state.lastStatus || '새 소식이 없어요 · 28초마다 확인해요');
+      setStatus('새 소식이 없어요 · 28초마다 확인해요');
     }
 
     if (nearBottom) log.scrollTop = log.scrollHeight;
@@ -480,7 +479,7 @@
   // ------------------------------------------------------------------
   // 탭 · 입력 모드
   // ------------------------------------------------------------------
-  function applyTab(name) {
+  function applyTab(name, { refreshNow = true } = {}) {
     state.activeTab = name === 'chat' ? 'chat' : 'office';
     document.querySelectorAll('.tab').forEach((tab) => {
       const active = tab.dataset.tab === state.activeTab;
@@ -490,7 +489,7 @@
     $('panel-office').hidden = state.activeTab !== 'office';
     $('panel-chat').hidden = state.activeTab !== 'chat';
     if (state.session) startPolling();
-    if (state.session) refresh();
+    if (state.session && refreshNow) refresh();
   }
 
   function applyComposer() {
