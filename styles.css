@@ -27,6 +27,12 @@
   box-sizing: border-box;
 }
 
+/* hidden 속성은 항상 이깁니다. (.login 처럼 display 를 지정한 클래스가
+   hidden 을 덮어써 로그인 카드와 본 화면이 겹쳐 보이던 문제를 막습니다) */
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -130,6 +136,18 @@ body {
   border-color: #cfc9ba;
 }
 
+.ghost-btn--danger {
+  color: #9f2c2c;
+  border-color: #e7cbc7;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
 /* ---------- 로그인 ---------- */
 .login {
   flex: 1;
@@ -201,6 +219,21 @@ body {
   font-size: 12px;
 }
 
+.login-history {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px dashed var(--line);
+}
+
+.login-history .hint {
+  flex: 1 1 170px;
+}
+
 /* ---------- 탭 ---------- */
 .tabs {
   display: flex;
@@ -228,6 +261,21 @@ body {
   border-color: var(--line);
   color: var(--ink);
   box-shadow: var(--shadow);
+}
+
+.tab-count {
+  display: inline-block;
+  margin-left: 5px;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(29, 28, 25, 0.08);
+  color: var(--body);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  vertical-align: 1px;
 }
 
 /* ---------- 공통 패널 ---------- */
@@ -748,8 +796,330 @@ textarea:focus,
 
 .chat-tools {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 6px;
+}
+
+.chat-tools-hint {
+  margin-right: auto;
+  font-size: 11px;
+}
+
+/* ---------- 탭 3 : 지난 대화 ---------- */
+.history-panel {
+  padding: 0;
+}
+
+.history-head {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(247, 245, 239, 0.96);
+}
+
+.history-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-title-row .section-title {
+  margin: 0;
+}
+
+.history-summary {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.history-note {
+  font-size: 11.5px;
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  font-size: 12px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfaf6;
+  padding: 9px 34px 9px 32px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-input:focus {
+  outline: 2px solid #d9c94a;
+  outline-offset: 1px;
+  background: #fffdf6;
+}
+
+.search-clear {
+  position: absolute;
+  right: 5px;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-family: inherit;
+  padding: 6px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.history-settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.switch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--body);
+  flex: 0 0 auto;
+}
+
+.switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.switch-track {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: #d9d3c4;
+  flex: 0 0 auto;
+  transition: background 0.15s ease;
+}
+
+.switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(29, 28, 25, 0.22);
+  transition: transform 0.15s ease;
+}
+
+.switch-input:checked + .switch-track {
+  background: #2f7d5b;
+}
+
+.switch-input:checked + .switch-track .switch-knob {
+  transform: translateX(14px);
+}
+
+.switch-input:focus-visible + .switch-track {
+  outline: 2px solid #d9c94a;
+  outline-offset: 2px;
+}
+
+.switch-text strong {
+  color: var(--ink);
+}
+
+.clear-zone {
+  display: flex;
+  justify-content: flex-end;
+  flex: 1 1 170px;
+  min-width: 0;
+}
+
+.confirm-row {
+  display: grid;
+  gap: 7px;
+  background: #fff4f2;
+  border: 1px solid #f0d6d2;
+  border-radius: 12px;
+  padding: 9px 10px;
+  width: 100%;
+}
+
+.confirm-text {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #8a3b32;
+  overflow-wrap: anywhere;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.danger-btn {
+  appearance: none;
+  border: 0;
+  background: #b3362c;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.history-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-day {
+  margin: 2px 0 0;
+  align-self: center;
+}
+
+.history-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(29, 28, 25, 0.03);
+  overflow: hidden;
+}
+
+.history-item[open] {
+  border-color: #d9d2c0;
+  box-shadow: var(--shadow);
+}
+
+.history-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.history-card::-webkit-details-marker {
+  display: none;
+}
+
+.history-card::marker {
+  content: "";
+}
+
+.history-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tag--meeting {
+  background: #f1ead8;
+  color: #6b5520;
+}
+
+.history-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.history-preview {
+  font-size: 12.5px;
+  color: var(--body);
+  line-height: 1.5;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.history-foot {
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.history-detail {
+  padding: 10px 10px 12px;
+  background: #fbfaf5;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-detail-meta {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.history-conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-empty {
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 20px 6px;
+}
+
+.history-empty p {
+  margin: 0;
+}
+
+.history-empty-sub {
+  font-size: 12px;
+  color: #8c8779;
 }
 
 /* ---------- 좁은 화면(390px) ---------- */
@@ -772,6 +1142,25 @@ textarea:focus,
   .panel {
     padding-left: 11px;
     padding-right: 11px;
+  }
+
+  .history-panel {
+    padding: 0;
+  }
+
+  .history-head {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .history-list {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .tab {
+    font-size: 12.5px;
+    padding: 9px 4px;
   }
 
   .chat-panel {

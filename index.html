@@ -17,10 +17,22 @@
             <span id="whoami" class="who"></span>
           </div>
         </div>
-        <button id="logout" class="ghost-btn" type="button" hidden>로그아웃</button>
+        <div class="top-actions">
+          <button id="login-shortcut" class="ghost-btn" type="button" hidden>로그인</button>
+          <button id="logout" class="ghost-btn" type="button" hidden>로그아웃</button>
+        </div>
       </header>
 
-      <!-- 로그인 / 설정 안내 -->
+      <!-- 탭은 로그인 전에도 보입니다. '지난 대화'는 이 기기 기록이라 로그인 없이 열립니다. -->
+      <nav class="tabs" id="main-tabs" role="tablist" aria-label="AI 비서실 화면">
+        <button class="tab is-active" data-tab="office" role="tab" aria-selected="true" type="button">비서실 지시</button>
+        <button class="tab" data-tab="chat" role="tab" aria-selected="false" type="button">에이전트 채팅방</button>
+        <button class="tab" data-tab="history" role="tab" aria-selected="false" type="button">
+          지난 대화<span id="history-count" class="tab-count" hidden></span>
+        </button>
+      </nav>
+
+      <!-- 로그인 / 설정 안내 (로그인 전 · 지시/채팅 탭에서만 보입니다) -->
       <section id="login-view" class="login" hidden>
         <div class="login-card">
           <p class="eyebrow">PICKLE AI + META MUSE + GEMINI</p>
@@ -33,16 +45,15 @@
             <li><code>config.js</code> 의 <code>RELAY_URL</code> 에 Render 주소(예: <code>https://ai-office-relay.onrender.com</code>)를 넣어 주세요.</li>
             <li>Google Cloud Console → 사용자 인증 정보 → 승인된 JavaScript 원본에 이 대시보드 주소를 추가해 주세요.</li>
           </ol>
+          <div class="login-history">
+            <p class="hint">로그인하지 않아도 <strong>지난 대화</strong>는 이 기기에서 그대로 볼 수 있어요.</p>
+            <button id="login-history-link" class="ghost-btn" type="button">지난 대화 보기</button>
+          </div>
         </div>
       </section>
 
       <!-- 본 화면 -->
       <div id="office-view" class="office" hidden>
-        <nav class="tabs" role="tablist" aria-label="AI 비서실 화면">
-          <button class="tab is-active" data-tab="office" role="tab" aria-selected="true" type="button">비서실 지시</button>
-          <button class="tab" data-tab="chat" role="tab" aria-selected="false" type="button">에이전트 채팅방</button>
-        </nav>
-
         <!-- 탭 1 : 비서실 지시 -->
         <section id="panel-office" class="panel" role="tabpanel">
           <form id="office-form" class="card" autocomplete="off">
@@ -93,9 +104,59 @@
             </div>
             <p id="chat-status" class="status">대화를 불러오는 중…</p>
             <div class="chat-tools">
+              <span class="hint chat-tools-hint">정리해도 ‘지난 대화’에 남아요</span>
               <button id="clear-view" class="ghost-btn" type="button">정리</button>
               <button id="undo-clear" class="ghost-btn" type="button">되돌리기</button>
             </div>
+          </div>
+        </section>
+
+        <!-- 탭 3 : 지난 대화 (이 기기 브라우저에 자동 보관) -->
+        <section id="panel-history" class="panel history-panel" role="tabpanel" hidden>
+          <div class="history-head">
+            <div class="history-title-row">
+              <h2 class="section-title">지난 대화</h2>
+              <span id="history-summary" class="history-summary"></span>
+            </div>
+            <p id="history-note" class="hint history-note"></p>
+
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input
+                id="history-search"
+                class="search-input"
+                type="search"
+                autocomplete="off"
+                placeholder="주제·내용 검색 (예: 프리셋 가격)"
+                aria-label="지난 대화 검색"
+              />
+              <button id="history-search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+            </div>
+
+            <div class="history-settings">
+              <label class="switch-row" for="history-auto">
+                <input id="history-auto" class="switch-input" type="checkbox" checked />
+                <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+                <span class="switch-text">자동 보관 <strong id="history-auto-text">켜짐</strong></span>
+              </label>
+
+              <div class="clear-zone">
+                <button id="history-clear" class="ghost-btn ghost-btn--danger" type="button">이 기기 기록 비우기</button>
+                <div id="history-clear-confirm" class="confirm-row" hidden>
+                  <p class="confirm-text">이 브라우저에 보관된 지난 대화를 모두 지워요. 되돌릴 수 없어요.</p>
+                  <div class="confirm-actions">
+                    <button id="history-clear-cancel" class="ghost-btn" type="button">취소</button>
+                    <button id="history-clear-yes" class="danger-btn" type="button">지우기</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="history-list" class="history-list">
+            <p class="history-empty">
+              아직 보관된 대화가 없어요.<br />로그인해 질문을 보내면 이 기기에 자동으로 쌓입니다.
+            </p>
           </div>
         </section>
       </div>

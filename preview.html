@@ -33,21 +33,24 @@
         min-height: 0;
         height: 640px;
       }
-      .preview-frame .chat-log {
+      .preview-frame .chat-log,
+      .preview-frame .history-list,
+      .preview-frame .panel {
         overflow-y: auto;
       }
       .preview-frame .app-pane {
         max-width: 390px;
         background: #f7f5ef;
       }
-      .preview-office {
-        padding: 0 12px 14px;
+      .preview-frame .panel {
+        min-height: 0;
       }
     </style>
   </head>
   <body>
     <p class="preview-note">디자인 미리보기 · 390px 폰 화면 · 실제 데이터는 없습니다</p>
 
+    <!-- 1. 로그인 전: 탭은 그대로 보이고, 카드가 본 화면을 덮지 않는다 -->
     <div class="preview-frame">
       <div id="app">
         <header class="topbar">
@@ -55,15 +58,53 @@
             <span class="brand-mark" aria-hidden="true">🏢</span>
             <div class="brand-text">
               <strong>AI 비서실</strong>
-              <span class="who">owner@example.com</span>
+              <span class="who"></span>
             </div>
           </div>
-          <button class="ghost-btn" type="button">로그아웃</button>
+        </header>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab is-active" type="button">비서실 지시</button>
+          <button class="tab" type="button">에이전트 채팅방</button>
+          <button class="tab" type="button">지난 대화</button>
+        </nav>
+
+        <section class="login">
+          <div class="login-card">
+            <p class="eyebrow">PICKLE AI + META MUSE + GEMINI</p>
+            <h1>AI 비서실</h1>
+            <p class="lede">피클 AI, 메타 뮤즈, 제미나이가 같은 방에서 이야기합니다.<br />Google 계정으로 들어가세요.</p>
+            <div class="login-slot">
+              <button class="ghost-btn" type="button" style="height: 40px; padding: 0 22px">Google 계정으로 로그인</button>
+            </div>
+            <div class="login-history">
+              <p class="hint">로그인하지 않아도 <strong>지난 대화</strong>는 이 기기에서 그대로 볼 수 있어요.</p>
+              <button class="ghost-btn" type="button">지난 대화 보기</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 2. 에이전트 채팅방 -->
+    <p class="preview-note" style="margin-top: 22px">에이전트 채팅방 탭</p>
+    <div class="preview-frame">
+      <div id="app">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">🏢</span>
+            <div class="brand-text">
+              <strong>AI 비서실</strong>
+              <span class="who">ahr1011@gmail.com</span>
+            </div>
+          </div>
+          <div class="top-actions"><button class="ghost-btn" type="button">로그아웃</button></div>
         </header>
 
         <nav class="tabs" role="tablist">
           <button class="tab" type="button">비서실 지시</button>
           <button class="tab is-active" type="button">에이전트 채팅방</button>
+          <button class="tab" type="button">지난 대화<span class="tab-count">3</span></button>
         </nav>
 
         <section class="panel chat-panel">
@@ -96,23 +137,13 @@
               </div>
             </div>
 
-            <div class="relay">🤝 회의 3/4 · 제미나이에게 전달 중</div>
+            <div class="relay">🤝 회의 3/4 · 제미나이에게 전달함</div>
 
             <div class="msg msg--left msg--gemini">
               <div class="avatar" aria-hidden="true">✨</div>
               <div class="bubble-wrap">
                 <div class="meta"><span class="name">제미나이</span><span class="badge">회의 3/4</span></div>
-                <div class="bubble">국내 스토어의 단품·세트 가격대를 보면 8천·1만·2만은 무난한 구간이에요. 다만 묶음 할인율을 먼저 노출하면 단품 인상처럼 보이지 않으니, 세트 기준점을 상단에 두는 배치를 권해요.</div>
-              </div>
-            </div>
-
-            <div class="relay">🤝 회의 4/4 · 메타 뮤즈에게 전달 중</div>
-
-            <div class="msg msg--left msg--muse">
-              <div class="avatar" aria-hidden="true">🎼</div>
-              <div class="bubble-wrap">
-                <div class="meta"><span class="name">메타 뮤즈</span><span class="badge">회의 4/4</span></div>
-                <div class="bubble bubble--pending">답변을 준비하고 있어요…</div>
+                <div class="bubble">국내 스토어의 단품·세트 가격대를 보면 8천·1만·2만은 무난한 구간이에요. 세트 기준점을 상단에 두는 배치를 권해요.</div>
               </div>
             </div>
           </div>
@@ -134,10 +165,173 @@
               <textarea rows="1" placeholder="4턴 회의로 이야기할 주제나 질문을 적어 주세요."></textarea>
               <button class="primary send" type="button">보내기</button>
             </div>
-            <p class="status is-waiting">다음 답변을 기다려요</p>
+            <p class="status" style="color: #8a6100; font-weight: 600">다음 답변을 기다려요</p>
             <div class="chat-tools">
+              <span class="hint chat-tools-hint">정리해도 ‘지난 대화’에 남아요</span>
               <button class="ghost-btn" type="button">정리</button>
               <button class="ghost-btn" type="button">되돌리기</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 3. 지난 대화 -->
+    <p class="preview-note" style="margin-top: 22px">지난 대화 탭 (이 기기 보관 · 로그인 전에도 열림)</p>
+    <div class="preview-frame">
+      <div id="app">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">🏢</span>
+            <div class="brand-text">
+              <strong>AI 비서실</strong>
+              <span class="who">ahr1011@gmail.com</span>
+            </div>
+          </div>
+          <div class="top-actions"><button class="ghost-btn" type="button">로그아웃</button></div>
+        </header>
+
+        <nav class="tabs" role="tablist">
+          <button class="tab" type="button">비서실 지시</button>
+          <button class="tab" type="button">에이전트 채팅방</button>
+          <button class="tab is-active" type="button">지난 대화<span class="tab-count">3</span></button>
+        </nav>
+
+        <section class="panel history-panel">
+          <div class="history-head">
+            <div class="history-title-row">
+              <h2 class="section-title">지난 대화</h2>
+              <span class="history-summary">대화 3건 · 메시지 9건</span>
+            </div>
+            <p class="hint history-note">이 기기 브라우저에만 보관돼요. 로그인하지 않아도 언제든 다시 볼 수 있습니다.</p>
+
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input class="search-input" type="search" placeholder="주제·내용 검색 (예: 프리셋 가격)" />
+            </div>
+
+            <div class="history-settings">
+              <label class="switch-row">
+                <input class="switch-input" type="checkbox" checked />
+                <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+                <span class="switch-text">자동 보관 <strong>켜짐</strong></span>
+              </label>
+              <div class="clear-zone">
+                <button class="ghost-btn ghost-btn--danger" type="button">이 기기 기록 비우기</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="history-list">
+            <div class="day history-day">오늘</div>
+
+            <details class="history-item" open>
+              <summary class="history-card">
+                <span class="history-line">
+                  <span class="tag tag--meeting">🤝 자동 회의</span>
+                  <span class="badge">4턴</span>
+                  <span class="chip chip--done">회의 마무리</span>
+                  <span class="stamp">14:22</span>
+                </span>
+                <span class="history-title">야간 인물 프리셋 가격</span>
+                <span class="history-preview">세트 기준점을 상단에 두는 배치를 권해요.</span>
+                <span class="history-foot">회의 4/4 · 메타 뮤즈 · 피클 AI · 제미나이</span>
+              </summary>
+              <div class="history-detail">
+                <p class="history-detail-meta">오늘 14:18 · 자동 회의 4개 말풍선 · 메타 뮤즈 · 피클 AI · 제미나이</p>
+                <div class="history-conversation">
+                  <div class="msg msg--me">
+                    <div class="avatar" aria-hidden="true">🙋</div>
+                    <div class="bubble-wrap">
+                      <div class="meta"><span class="name">나</span><span class="badge">회의 1/4</span></div>
+                      <div class="bubble">야간 인물 사진 프리셋 가격을 어떻게 잡을까?</div>
+                    </div>
+                  </div>
+                  <div class="msg msg--left msg--muse">
+                    <div class="avatar" aria-hidden="true">🎼</div>
+                    <div class="bubble-wrap">
+                      <div class="meta"><span class="name">메타 뮤즈</span><span class="badge">회의 1/4</span></div>
+                      <div class="bubble">최상위는 묶음 상품으로만 열어요.</div>
+                    </div>
+                  </div>
+                  <div class="relay">🤝 회의 2/4 · 피클 AI에게 전달함</div>
+                  <div class="msg msg--left msg--pickle">
+                    <div class="avatar" aria-hidden="true">🥒</div>
+                    <div class="bubble-wrap">
+                      <div class="meta"><span class="name">피클 AI</span><span class="badge">회의 2/4</span></div>
+                      <div class="bubble">단품 8천·1만·2만, 세트 28만원이면 충돌이 없어요.</div>
+                    </div>
+                  </div>
+                  <div class="relay">🤝 회의 3/4 · 제미나이에게 전달함</div>
+                  <div class="msg msg--left msg--gemini">
+                    <div class="avatar" aria-hidden="true">✨</div>
+                    <div class="bubble-wrap">
+                      <div class="meta"><span class="name">제미나이</span><span class="badge">회의 3/4</span></div>
+                      <div class="bubble">국내 단품 시세는 9천~1만 2천원 구간이에요.</div>
+                    </div>
+                  </div>
+                  <div class="relay relay--end">✅ 회의 4/4 마무리</div>
+                </div>
+              </div>
+            </details>
+
+            <details class="history-item">
+              <summary class="history-card">
+                <span class="history-line">
+                  <span class="tag tag--pickle">피클 AI</span>
+                  <span class="chip chip--done">답변 완료</span>
+                  <span class="stamp">12:10</span>
+                </span>
+                <span class="history-title">이번 주 타임세일 문구를 3줄로 줄여 줘.</span>
+                <span class="history-preview">① 이번 주만 20% ② 썸네일 정리 완료 ③ 오늘 밤 12시까지</span>
+                <span class="history-foot">말풍선 1개</span>
+              </summary>
+            </details>
+
+            <div class="day history-day">어제</div>
+
+            <details class="history-item">
+              <summary class="history-card">
+                <span class="history-line">
+                  <span class="tag tag--gemini">제미나이</span>
+                  <span class="chip chip--done">답변 완료</span>
+                  <span class="stamp">21:04</span>
+                </span>
+                <span class="history-title">경쟁 스토어 프리셋 가격대를 세 줄로 비교해 줘.</span>
+                <span class="history-preview">국내 상위 3개 스토어 단품은 9천~1만 2천원, 세트는 2만 4천~3만원대예요.</span>
+                <span class="history-foot">말풍선 1개</span>
+              </summary>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 4. 이 기기 기록 비우기 2단계 확인 -->
+    <p class="preview-note" style="margin-top: 22px">‘이 기기 기록 비우기’ 2단계 확인 (confirm 창 없음)</p>
+    <div class="preview-frame" style="height: auto">
+      <div class="app-pane">
+        <section class="panel history-panel">
+          <div class="history-head">
+            <div class="history-title-row">
+              <h2 class="section-title">지난 대화</h2>
+              <span class="history-summary">대화 3건 · 메시지 9건</span>
+            </div>
+            <div class="history-settings">
+              <label class="switch-row">
+                <input class="switch-input" type="checkbox" checked />
+                <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+                <span class="switch-text">자동 보관 <strong>켜짐</strong></span>
+              </label>
+              <div class="clear-zone">
+                <div class="confirm-row">
+                  <p class="confirm-text">이 브라우저에 보관된 지난 대화를 모두 지워요. 되돌릴 수 없어요.</p>
+                  <div class="confirm-actions">
+                    <button class="ghost-btn" type="button">취소</button>
+                    <button class="danger-btn" type="button">지우기</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -184,15 +378,6 @@
               </div>
               <p class="office-question">경쟁 스토어 프리셋 가격대를 세 줄로 비교해 줘.</p>
               <p class="office-answer">국내 상위 3개 스토어 단품은 9천~1만 2천원, 세트는 2만 4천~3만원대예요. 8천원 단품은 하단, 세트는 28만원에 맞추면 중간 가격대 공백이 생기지 않아요.</p>
-            </li>
-            <li class="office-item">
-              <div class="office-head">
-                <span class="tag tag--muse">메타 뮤즈</span>
-                <span class="chip chip--wait">대기 중</span>
-                <span class="stamp">오늘</span>
-              </div>
-              <p class="office-question">10월 신규 프리셋의 이름 후보를 5개만.</p>
-              <p class="office-answer office-answer--wait">답변을 기다리는 중이에요.</p>
             </li>
           </ul>
         </section>
