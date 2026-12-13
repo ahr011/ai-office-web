@@ -14,6 +14,6 @@
  * 두 값이 비어 있으면 대시보드가 무엇을 채워야 하는지 안내만 보여 줍니다.
  */
 window.AI_OFFICE_CONFIG = {
-  GOOGLE_CLIENT_ID: "",
-  RELAY_URL: "",
+  GOOGLE_CLIENT_ID: "829764314626-gjvas3g0jcteg6unmjsnblu6arfgqgsb.apps.googleusercontent.com",
+  RELAY_URL: "https://ai-office-relay-nith.onrender.com",
 };
